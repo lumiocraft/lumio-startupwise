@@ -160,6 +160,9 @@ func Selftest() int {
 func (Backend) BootEvents() (string, error) {
 	out, err := exec.Command("wevtutil", "qe", "Microsoft-Windows-Diagnostics-Performance/Operational",
 		"/q:*[System[(EventID=101)]]", "/f:xml", "/c:500", "/rd:true").Output()
+	if ee, ok := err.(*exec.ExitError); ok && ee.ExitCode() == 15007 {
+		return "", fmt.Errorf("this Windows has no Diagnostics-Performance log (typical on Windows Server, or the log was removed), so there are no measured boot delays")
+	}
 	if err != nil {
 		return "", fmt.Errorf("could not read the Diagnostics-Performance log (%v%s); try an administrator terminal", err, stderrOf(err))
 	}

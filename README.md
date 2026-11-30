@@ -46,6 +46,8 @@ Task Manager shows a vague "Startup impact" and Autoruns shows no timing. Window
 
 Limits you should know: Windows only logs items that were **slow**, so an item that is missing was not flagged, and a PC that never had a slow boot has an empty log. The numbers are what Windows measured on your PC, not a guess from a built-in list. The log needs no special rights on most PCs; if yours refuses, run an administrator terminal.
 
+**Tested so far:** the parser is covered by unit tests on fixture XML built from the documented event fields. CI runs on a Windows Server image that has no such log (wevtutil error 15007), so the real-events path has **not** been run against a live log yet; the tool says so instead of failing.
+
 ## Install
 
 1. Open the [latest release](../../releases/latest) and download `lumio-startupwise-0.2.0-windows-amd64.zip` (`arm64` for Windows on ARM).
