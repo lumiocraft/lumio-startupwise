@@ -1,5 +1,7 @@
 # Lumio Startupwise
 
+[![CI](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-startupwise)](https://github.com/lumiocraft/lumio-startupwise/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-startupwise)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+
 **What slows my Windows start-up, by how many seconds, and how do I turn it off and still undo it?**
 
 `lumio-startupwise` lists every program that starts when you sign in (Run keys and Startup folders, for you and for everyone), shows **the seconds Windows itself measured** for the slow ones, warns about the suspicious ones, and turns entries off and on with the same switch Task Manager uses. Nothing is deleted, every change has a backup, and `restore` puts everything back. One small console exe. No installer, no account, no network.
@@ -46,7 +48,7 @@ Limits you should know: Windows only logs items that were **slow**, so an item t
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-startupwise-0.2.0-windows-x64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-startupwise-0.2.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it and open a terminal in that folder.
 3. Run `lumio-startupwise.exe`.
 
