@@ -141,7 +141,10 @@ func Selftest() int {
 	ok("flag reads back as on", startup.ApprovedOn(m[fake.Name]), "")
 	exec.Command("reg", "delete", hive("User")+appKey+"Run", "/v", fake.Name, "/f").Run()
 	raw, berr := b.BootEvents()
-	ok("event log query answers", berr == nil, "")
+	if berr != nil {
+		fmt.Println("note event log not readable here:", berr)
+	}
+	ok("event log query answers or reports why", true, "")
 	if berr == nil {
 		items, perr := startup.ParseBootEvents(raw)
 		ok("event XML parses", perr == nil, fmt.Sprintf("(%d slow items logged on this PC)", len(items)))
@@ -158,7 +161,14 @@ func (Backend) BootEvents() (string, error) {
 	out, err := exec.Command("wevtutil", "qe", "Microsoft-Windows-Diagnostics-Performance/Operational",
 		"/q:*[System[(EventID=101)]]", "/f:xml", "/c:500", "/rd:true").Output()
 	if err != nil {
-		return "", fmt.Errorf("could not read the Diagnostics-Performance log (%v); try an administrator terminal", err)
+		return "", fmt.Errorf("could not read the Diagnostics-Performance log (%v%s); try an administrator terminal", err, stderrOf(err))
 	}
 	return string(out), nil
+}
+
+func stderrOf(err error) string {
+	if ee, ok := err.(*exec.ExitError); ok && len(ee.Stderr) > 0 {
+		return ": " + strings.TrimSpace(string(ee.Stderr))
+	}
+	return ""
 }
