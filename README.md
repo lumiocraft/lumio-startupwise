@@ -1,6 +1,6 @@
 # Lumio Startupwise
 
-[![CI](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-startupwise)](https://github.com/lumiocraft/lumio-startupwise/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-startupwise)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+[![CI](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-startupwise?color=555555)](https://github.com/lumiocraft/lumio-startupwise/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-startupwise?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
 
 **What slows my Windows start-up, by how many seconds, and how do I turn it off and still undo it?**
 
