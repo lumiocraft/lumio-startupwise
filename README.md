@@ -96,3 +96,7 @@ MIT, see [LICENSE](LICENSE).
 
 Made by **Lumio**: small, useful and fun things for your desktop.
 [Payhip](https://payhip.com/lumiodigitalshop) | [Redbubble](https://www.redbubble.com/people/LumioDesignsCo/shop) | [Ko-fi](https://ko-fi.com/lumiostudio)
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
