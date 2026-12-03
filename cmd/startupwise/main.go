@@ -1,4 +1,4 @@
-// Command lumio-startupwise shows what starts with Windows and turns entries off
+// Command startupwise shows what starts with Windows and turns entries off
 // and on again without deleting anything.
 package main
 
@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lumiocraft/lumio-startupwise/internal/startup"
+	"github.com/lumiocraft/startupwise/internal/startup"
 )
 
 var version = "dev"
@@ -14,7 +14,7 @@ var version = "dev"
 func main() {
 	o, err := startup.ParseArgs(os.Args[1:])
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-startupwise:", err)
+		fmt.Fprintln(os.Stderr, "startupwise:", err)
 		fmt.Fprint(os.Stderr, startup.Usage)
 		os.Exit(2)
 	}
@@ -22,7 +22,7 @@ func main() {
 	case o.Help:
 		fmt.Print(startup.Usage)
 	case o.Version:
-		fmt.Println("lumio-startupwise", version)
+		fmt.Println("startupwise", version)
 	case o.Demo:
 		fmt.Print(startup.Demo())
 	default:

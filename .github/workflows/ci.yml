@@ -23,18 +23,18 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          go build -o lumio-startupwise.exe ./cmd/lumio-startupwise
-          ./lumio-startupwise.exe --version
-          ./lumio-startupwise.exe --selftest | Tee-Object -FilePath selftest.txt
+          go build -o startupwise.exe ./cmd/startupwise
+          ./startupwise.exe --version
+          ./startupwise.exe --selftest | Tee-Object -FilePath selftest.txt
           if ($LASTEXITCODE -ne 0) { throw "selftest failed with exit code $LASTEXITCODE" }
       - name: Record the real startup list of this runner
         if: runner.os == 'Windows'
         shell: cmd
         run: |
-          lumio-startupwise.exe > real-list.txt
-          lumio-startupwise.exe boot > real-boot.txt
-          lumio-startupwise.exe --json > real-list.json
-          lumio-startupwise.exe --demo > demo-output.txt
+          startupwise.exe > real-list.txt
+          startupwise.exe boot > real-boot.txt
+          startupwise.exe --json > real-list.json
+          startupwise.exe --demo > demo-output.txt
       - uses: actions/upload-artifact@v4
         if: runner.os == 'Windows'
         with:

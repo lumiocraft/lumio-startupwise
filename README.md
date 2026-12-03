@@ -1,10 +1,10 @@
-# Lumio Startupwise
+# Startupwise
 
-[![CI](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-startupwise/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-startupwise?color=555555)](https://github.com/lumiocraft/lumio-startupwise/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-startupwise?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
+[![CI](https://github.com/lumiocraft/startupwise/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/startupwise/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/lumiocraft/startupwise?color=555555)](https://github.com/lumiocraft/startupwise/releases/latest) [![License: MIT](https://img.shields.io/github/license/lumiocraft/startupwise?color=555555)](LICENSE) ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-555555)
 
 **What slows my Windows start-up, by how many seconds, and how do I turn it off and still undo it?**
 
-`lumio-startupwise` lists every program that starts when you sign in (Run keys and Startup folders, for you and for everyone), shows **the seconds Windows itself measured** for the slow ones, warns about the suspicious ones, and turns entries off and on with the same switch Task Manager uses. Nothing is deleted, every change has a backup, and `restore` puts everything back. One small console exe. No installer, no account, no network.
+`startupwise` lists every program that starts when you sign in (Run keys and Startup folders, for you and for everyone), shows **the seconds Windows itself measured** for the slow ones, warns about the suspicious ones, and turns entries off and on with the same switch Task Manager uses. Nothing is deleted, every change has a backup, and `restore` puts everything back. One small console exe. No installer, no account, no network.
 
 [**Download for Windows**](../../releases/latest) | [Use](#use) | [Build it yourself](#build-it-yourself)
 
@@ -12,13 +12,9 @@
 
 A simulated list (made-up programs, real code). `--demo` prints it without Windows:
 
-![lumio-startupwise demo](assets/demo.png)
+![startupwise demo](assets/demo.png)
 
-And the real list and self-test recorded by the Windows runner in this repo's CI:
-
-![A real lumio-startupwise run on a Windows runner](assets/real-list.png)
-
-The raw text is in [`assets/`](assets/) and the CI run that produced it is linked in the commit.
+The same thing on a real Windows machine, not simulated: every Windows job of the [CI workflow](../../actions/workflows/ci.yml) runs the built exe and uploads `real-list.txt`, `real-boot.txt`, `real-list.json` and `selftest.txt` as the `real-output` artifact. That is the honest evidence, and it is a text artifact rather than a picture.
 
 ## The problem
 
@@ -28,11 +24,11 @@ Slow sign-ins come from programs that quietly add themselves to startup. The Tas
 
 | Command | What happens |
 |---|---|
-| `lumio-startupwise` | lists all entries with number, on/off, scope and command |
-| `lumio-startupwise disable 4` | turns entry 4 off (a name part works too: `disable onedrive`) |
-| `lumio-startupwise enable onedrive` | turns it back on |
-| `lumio-startupwise restore lumio-startupwise-backup.json` | sets everything back as it was before your first disable |
-| `lumio-startupwise boot` | the slow start-up items Windows logged, with measured seconds, and which of them are in your startup list |
+| `startupwise` | lists all entries with number, on/off, scope and command |
+| `startupwise disable 4` | turns entry 4 off (a name part works too: `disable onedrive`) |
+| `startupwise enable onedrive` | turns it back on |
+| `startupwise restore startupwise-backup.json` | sets everything back as it was before your first disable |
+| `startupwise boot` | the slow start-up items Windows logged, with measured seconds, and which of them are in your startup list |
 | `--json` | machine-readable list |
 | `--backup file` | where the backup goes |
 
@@ -42,7 +38,7 @@ Safety: disabling only sets the on/off flag in `StartupApproved`, exactly like s
 
 ## Measured boot delay ("bootproof")
 
-Task Manager shows a vague "Startup impact" and Autoruns shows no timing. Windows already records real numbers: the `Microsoft-Windows-Diagnostics-Performance/Operational` log holds **event 101** ("this application took longer than usual to start") with the total start time and the time it added, for every item it flagged on a slow boot. `lumio-startupwise` reads those events with `wevtutil` (read-only), groups them by program, and shows the average and worst delay and how many boots it was flagged in. The same number appears next to the entry in the normal list.
+Task Manager shows a vague "Startup impact" and Autoruns shows no timing. Windows already records real numbers: the `Microsoft-Windows-Diagnostics-Performance/Operational` log holds **event 101** ("this application took longer than usual to start") with the total start time and the time it added, for every item it flagged on a slow boot. `startupwise` reads those events with `wevtutil` (read-only), groups them by program, and shows the average and worst delay and how many boots it was flagged in. The same number appears next to the entry in the normal list.
 
 Limits you should know: Windows only logs items that were **slow**, so an item that is missing was not flagged, and a PC that never had a slow boot has an empty log. The numbers are what Windows measured on your PC, not a guess from a built-in list. The log needs no special rights on most PCs; if yours refuses, run an administrator terminal.
 
@@ -50,13 +46,13 @@ Limits you should know: Windows only logs items that were **slow**, so an item t
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-startupwise-0.2.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `startupwise-0.3.0-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it and open a terminal in that folder.
-3. Run `lumio-startupwise.exe`.
+3. Run `startupwise.exe`.
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-startupwise-0.2.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash startupwise-0.2.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
@@ -67,10 +63,10 @@ It reads the startup registry keys, the two Startup folders and the Diagnostics-
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/lumiocraft/lumio-startupwise.git
-cd lumio-startupwise
+git clone https://github.com/lumiocraft/startupwise.git
+cd startupwise
 go test ./...
-GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o lumio-startupwise.exe ./cmd/lumio-startupwise
+GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -o startupwise.exe ./cmd/startupwise
 ```
 
 On Windows, `.\build.ps1` builds both architectures and a zip.

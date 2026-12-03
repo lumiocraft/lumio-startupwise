@@ -1,6 +1,6 @@
 //go:build windows
 
-// Package winstart is the Windows backend of lumio-startupwise. It reads the Run
+// Package winstart is the Windows backend of startupwise. It reads the Run
 // keys and Startup folders with reg.exe and flips the same StartupApproved
 // flags Task Manager uses. Nothing is deleted.
 package winstart
@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/lumiocraft/lumio-startupwise/internal/startup"
+	"github.com/lumiocraft/startupwise/internal/startup"
 )
 
 // Backend is the real machine.
@@ -131,7 +131,7 @@ func Selftest() int {
 	}
 	ok("list startup entries", err == nil, fmt.Sprintf("(%d found)", len(es)))
 	// flip a fake entry in StartupApproved and back
-	fake := startup.Entry{Kind: "Run", Scope: "User", Name: "lumio-startupwise-selftest"}
+	fake := startup.Entry{Kind: "Run", Scope: "User", Name: "startupwise-selftest"}
 	ok("disable flag written", b.SetEnabled(fake, false) == nil, "")
 	m := regQuery(hive("User") + appKey + "Run")
 	hex, found := m[fake.Name]

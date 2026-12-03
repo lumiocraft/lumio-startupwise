@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/lumiocraft/lumio-startupwise/internal/startup"
-	"github.com/lumiocraft/lumio-startupwise/internal/winstart"
+	"github.com/lumiocraft/startupwise/internal/startup"
+	"github.com/lumiocraft/startupwise/internal/winstart"
 )
 
 func platformMain(o startup.Options) int {

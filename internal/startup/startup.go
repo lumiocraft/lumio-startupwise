@@ -1,4 +1,4 @@
-// Package startup is the portable core of lumio-startupwise: it parses the
+// Package startup is the portable core of startupwise: it parses the
 // registry listings, ranks entries, and runs the list, disable, enable and
 // restore flows behind a Backend interface, so it is unit tested on any OS.
 package startup
@@ -114,15 +114,15 @@ type Options struct {
 }
 
 // Usage is the help text.
-const Usage = `lumio-startupwise - see what starts with Windows, turn things off, and undo it
+const Usage = `startupwise - see what starts with Windows, turn things off, and undo it
 
 Usage:
-  lumio-startupwise                    list startup programs with warnings
-  lumio-startupwise boot               measured start-up slowdowns from the Windows event log
-  lumio-startupwise disable <n|name>   turn one off (same switch Task Manager uses)
-  lumio-startupwise enable <n|name>    turn it back on
-  lumio-startupwise restore <file>     put everything back as in a backup file
-  --backup <file>                  where disable saves the previous state (default lumio-startupwise-backup.json)
+  startupwise                    list startup programs with warnings
+  startupwise boot               measured start-up slowdowns from the Windows event log
+  startupwise disable <n|name>   turn one off (same switch Task Manager uses)
+  startupwise enable <n|name>    turn it back on
+  startupwise restore <file>     put everything back as in a backup file
+  --backup <file>                  where disable saves the previous state (default startupwise-backup.json)
   --json                           machine-readable list
   --demo                           show a made-up list
   --selftest                       check the Windows access
@@ -134,7 +134,7 @@ Machine-wide entries need an administrator terminal.
 
 // ParseArgs reads the command line.
 func ParseArgs(a []string) (Options, error) {
-	o := Options{Cmd: "list", Backup: "lumio-startupwise-backup.json"}
+	o := Options{Cmd: "list", Backup: "startupwise-backup.json"}
 	var pos []string
 	for i := 0; i < len(a); i++ {
 		switch a[i] {
@@ -276,22 +276,22 @@ type Backup struct {
 func Run(o Options, b Backend, writeFile func(string, []byte) error, readFile func(string) ([]byte, error)) (string, int) {
 	es, err := b.List()
 	if err != nil {
-		return "lumio-startupwise: " + err.Error() + "\n", 2
+		return "startupwise: " + err.Error() + "\n", 2
 	}
 	Sort(es)
 	switch o.Cmd {
 	case "boot":
 		bt, ok := b.(Booter)
 		if !ok {
-			return "lumio-startupwise: boot timing needs Windows\n", 2
+			return "startupwise: boot timing needs Windows\n", 2
 		}
 		raw, err := bt.BootEvents()
 		if err != nil {
-			return "lumio-startupwise: " + err.Error() + "\n", 2
+			return "startupwise: " + err.Error() + "\n", 2
 		}
 		items, err := ParseBootEvents(raw)
 		if err != nil {
-			return "lumio-startupwise: " + err.Error() + "\n", 2
+			return "startupwise: " + err.Error() + "\n", 2
 		}
 		if o.JSON {
 			j, _ := json.MarshalIndent(items, "", "  ")
@@ -313,7 +313,7 @@ func Run(o Options, b Backend, writeFile func(string, []byte) error, readFile fu
 	case "disable", "enable":
 		e, err := Find(es, o.Target)
 		if err != nil {
-			return "lumio-startupwise: " + err.Error() + "\n", 2
+			return "startupwise: " + err.Error() + "\n", 2
 		}
 		on := o.Cmd == "enable"
 		if e.Enabled == on {
@@ -339,25 +339,25 @@ func Run(o Options, b Backend, writeFile func(string, []byte) error, readFile fu
 			}
 			j, _ := json.MarshalIndent(Backup{Entries: merged}, "", "  ")
 			if err := writeFile(o.Backup, j); err != nil {
-				return "lumio-startupwise: could not write the backup, nothing changed: " + err.Error() + "\n", 2
+				return "startupwise: could not write the backup, nothing changed: " + err.Error() + "\n", 2
 			}
 		}
 		if err := b.SetEnabled(e, on); err != nil {
-			return "lumio-startupwise: " + err.Error() + "\n", 2
+			return "startupwise: " + err.Error() + "\n", 2
 		}
 		msg := fmt.Sprintf("%s is now %s.\n", e.Name, state(Entry{Enabled: on}))
 		if !on {
-			msg += "Backup saved to " + o.Backup + ". Undo with: lumio-startupwise enable " + fmt.Sprintf("%q", e.Name) + "\nTakes effect at the next sign-in.\n"
+			msg += "Backup saved to " + o.Backup + ". Undo with: startupwise enable " + fmt.Sprintf("%q", e.Name) + "\nTakes effect at the next sign-in.\n"
 		}
 		return msg, 0
 	case "restore":
 		raw, err := readFile(o.Target)
 		if err != nil {
-			return "lumio-startupwise: " + err.Error() + "\n", 2
+			return "startupwise: " + err.Error() + "\n", 2
 		}
 		var bk Backup
 		if err := json.Unmarshal(raw, &bk); err != nil {
-			return "lumio-startupwise: not a backup file: " + err.Error() + "\n", 2
+			return "startupwise: not a backup file: " + err.Error() + "\n", 2
 		}
 		cur := map[string]Entry{}
 		for _, e := range es {

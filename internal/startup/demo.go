@@ -32,14 +32,14 @@ func Demo() string {
 	files := map[string][]byte{}
 	w := func(n string, d []byte) error { files[n] = d; return nil }
 	r := func(n string) ([]byte, error) { return files[n], nil }
-	s := "lumio-startupwise (SIMULATED data: made-up programs and timings, real code)\n\n$ lumio-startupwise\n"
+	s := "startupwise (SIMULATED data: made-up programs and timings, real code)\n\n$ startupwise\n"
 	out, _ := Run(Options{Cmd: "list", Backup: "b.json"}, b, w, r)
-	s += out + "\n$ lumio-startupwise boot\n"
+	s += out + "\n$ startupwise boot\n"
 	out, _ = Run(Options{Cmd: "boot"}, b, w, r)
-	s += out + "\n$ lumio-startupwise disable OldUpdater\n"
-	out, _ = Run(Options{Cmd: "disable", Target: "OldUpdater", Backup: "lumio-startupwise-backup.json"}, b, w, r)
-	s += out + "\n$ lumio-startupwise disable Discord\n"
-	out, _ = Run(Options{Cmd: "disable", Target: "Discord", Backup: "lumio-startupwise-backup.json"}, b, w, r)
+	s += out + "\n$ startupwise disable OldUpdater\n"
+	out, _ = Run(Options{Cmd: "disable", Target: "OldUpdater", Backup: "startupwise-backup.json"}, b, w, r)
+	s += out + "\n$ startupwise disable Discord\n"
+	out, _ = Run(Options{Cmd: "disable", Target: "Discord", Backup: "startupwise-backup.json"}, b, w, r)
 	s += out
 	return s
 }
