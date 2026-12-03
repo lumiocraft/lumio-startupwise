@@ -1,8 +1,5 @@
-* text=auto
-*.gif binary
-*.png binary
-*.exe binary
 dist/
+*.exe
 *.test
 *.out
 .DS_Store
