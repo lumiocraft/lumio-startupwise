@@ -52,7 +52,7 @@ Limits you should know: Windows only logs items that were **slow**, so an item t
 
 > Windows SmartScreen may warn about a new, unsigned download. Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash startupwise-0.2.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash startupwise-0.3.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Privacy
 
